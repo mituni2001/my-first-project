@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wonderful Island - Travel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: white;
+    }
+
+    .navbar {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      background: transparent;
+    }
+
+    .navbar .logo {
+      color: white;
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+    }
+
+    .navbar ul li {
+      margin-left: 20px;
+    }
+
+    .navbar ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .navbar ul li a:hover {
+      color: #ffd700;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      color: white;
+      max-width: 600px;
+      padding: 0 50px;
+      top: 25%;
+      margin-left: 50px;
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      font-weight: 700;
+    }
+
+    .hero-content p {
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: white;
+      color: black;
+      padding: 10px 25px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #ffd700;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      z-index: 5;
+    }
+
+    .dot {
+      height: 12px;
+      width: 12px;
+      background: rgba(255, 255, 255, 0.5);
+      margin: 0 5px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: white;
+    }
+
+    .social {
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 5;
+    }
+
+    .social img {
+      width: 24px;
+      height: 24px;
+      filter: brightness(0) invert(1);
+      cursor: pointer;
+      transition: filter 0.3s ease;
+    }
+
+    .social img:hover {
+      filter: brightness(0) invert(0.7) sepia(1) saturate(5) hue-rotate(30deg);
+    }
+
+    #about, #explore, #gallery {
+      background: #111;
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: 80px auto;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+      color: white;
+    }
+
+    #about h2, #explore h2, #gallery h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #ffd700;
+      font-weight: 700;
+    }
+
+    .explore-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .explore-card {
+      background: #222;
+      border-radius: 10px;
+      width: 280px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .explore-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    }
+
+    .explore-card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    @media(max-width: 768px) {
+      .hero-content {
+        padding: 0 20px;
+        margin-left: 20px;
+        max-width: 90%;
+      }
+
+      .hero-content h1 {
+        font-size: 36px;
+      }
+
+      .navbar {
+        padding: 15px 20px;
+      }
+
+      .navbar ul li {
+        margin-left: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">TRAVEL</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#explore">Explore</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <video autoplay muted loop playsinline id="bg-video">
+      <source src="assets/videos/island.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+      <h1><span>WONDERFUL.</span><br />ISLAND</h1>
+      <p>Discover untouched beaches, crystal blue waters, and relaxing vibes.</p>
+      <a href="#explore" class="btn">Explore Now</a>
+    </div>
+
+    <div class="dots">
+      <span class="dot active" data-video="assets/videos/island.mp4" title="Island"></span>
+      <span class="dot" data-video="assets/videos/relax.mp4" title="Relaxing"></span>
+      <span class="dot" data-video="assets/videos/camping.mp4" title="Camping"></span>
+      <span class="dot" data-video="assets/videos/roadtrip.mp4" title="RoadTrip"></span>
+    </div>
+
+    <div class="social">
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" /></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" /></a>
+      <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" /></a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Welcome to <strong>Wonderful Island</strong>, your gateway to exploring some of the most beautiful and untouched island destinations around the world.</p>
+    <p>We are passionate about creating unforgettable travel experiences that let you relax, explore, and reconnect with nature.</p>
+  </section>
+
+  <section id="explore">
+    <h2>Explore Destinations</h2>
+    <div class="explore-cards">
+      <div class="explore-card">
+        <img src="assets/images/mal.jpg" alt="Maldives" />
+        <h3>Maldives</h3>
+        <p>Enjoy pristine white beaches and luxury resorts surrounded by turquoise waters.</p>
+      </div>
+      <div class="explore-card">
+        <img src="assets/images/bali.jpg" alt="Bali" />
+        <h3>Bali, Indonesia</h3>
+        <p>Discover vibrant culture, beautiful beaches, and lush green landscapes.</p>
+      </div>
+      <div class="explore-card">
+        <img src="assets/images/seashell.jpg" alt="Seychelles" />
+        <h3>Seychelles</h3>
+        <p>Explore unspoiled islands with crystal-clear water and unique wildlife.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Photo Gallery</h2>
+    <div class="gallery-grid">
+      <img src="assets/images/galle1.jpg" alt="Gallery 1">
+      <img src="assets/images/galle2.jpg" alt="Gallery 2">
+      <img src="assets/images/galle3.jpg" alt="Gallery 3">
+      <img src="assets/images/galle4.jpg" alt="Gallery 4">
+      <img src="assets/images/galle5.jpg" alt="Gallery 5">
+      <img src="assets/images/galle6.jpg" alt="Gallery 6">
+    </div>
+  </section>
+
+  <script>
+    const dots = document.querySelectorAll(".dot");
+    const video = document.getElementById("bg-video");
+    const source = video.querySelector("source");
+    const heading = document.querySelector(".hero-content h1");
+    const paragraph = document.querySelector(".hero-content p");
+
+    const videoData = {
+      "island.mp4": {
+        title: "WONDERFUL.<br />ISLAND",
+        desc: "Discover untouched beaches, crystal blue waters, and relaxing vibes."
+      },
+      "relax.mp4": {
+        title: "PEACEFUL.<br />RELAXING",
+        desc: "Feel the calm breeze and recharge your soul."
+      },
+      "camping.mp4": {
+        title: "ADVENTURE.<br />CAMPING",
+        desc: "Explore the wilderness and enjoy starry nights."
+      },
+      "roadtrip.mp4": {
+        title: "UNFORGETTABLE.<br />ROADTRIP",
+        desc: "Hit the road, meet new people, and make memories."
+      }
+    };
+
+    dots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        dots.forEach(d => d.classList.remove("active"));
+        dot.classList.add("active");
+
+        const newVideo = dot.getAttribute("data-video");
+        const filename = newVideo.split("/").pop();
+
+        source.setAttribute("src", newVideo);
+        video.load();
+        video.play();
+
+        if (videoData[filename]) {
+          const [part1, part2] = videoData[filename].title.split("<br />");
+          heading.innerHTML = `<span>${part1}</span><br />${part2}`;
+          paragraph.textContent = videoData[filename].desc;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
